@@ -23,3 +23,11 @@ Run these checks against a deployment with an active test certificate in the Sup
 The automated `npm run test:pdf` check covers PDF signature acceptance and
 rejection. The deployment checks above exercise the storage and streaming
 boundaries that require an HTTP test environment.
+
+## Certificate viewer keyboard accessibility
+
+- Open a certificate using the keyboard and confirm focus moves to the close button.
+- Press Tab repeatedly and confirm focus remains within the dialog, including the download link; use Shift+Tab to verify reverse wrapping.
+- Press Escape and confirm the dialog closes, page scrolling is restored, and focus returns to the certificate link that opened it.
+- Open and close the viewer more than once and confirm focus restoration uses the most recent trigger without retaining a stale element.
+- Confirm Escape has no effect while the viewer is closed.
