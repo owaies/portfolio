@@ -1,5 +1,6 @@
 (() => {
   const MODAL_ID = 'certificate-pdf-viewer'
+  let returnFocusElement = null
 
   const ensureModal = () => {
     let modal = document.getElementById(MODAL_ID)
@@ -73,6 +74,34 @@
       if (target.closest('[data-certificate-close="true"]')) closeModal()
     })
 
+    const dialog = modal.querySelector('.certificate-pdf-dialog')
+    dialog?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || modal.getAttribute('aria-hidden') !== 'false') return
+
+      const focusableElements = Array.from(
+        dialog.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'),
+      ).filter((element) => element instanceof HTMLElement && element.getClientRects().length > 0)
+
+      if (focusableElements.length === 0) {
+        event.preventDefault()
+        dialog.setAttribute('tabindex', '-1')
+        dialog.focus()
+        return
+      }
+
+      const first = focusableElements[0]
+      const last = focusableElements[focusableElements.length - 1]
+      const focusIsOutsideDialog = !dialog.contains(document.activeElement)
+
+      if (event.shiftKey && (document.activeElement === first || focusIsOutsideDialog)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (document.activeElement === last || focusIsOutsideDialog)) {
+        event.preventDefault()
+        first.focus()
+      }
+    })
+
     modal.querySelector('#certificate-pdf-frame')?.addEventListener('load', () => {
       const loading = modal.querySelector('#certificate-pdf-loading')
       if (loading instanceof HTMLElement) loading.style.display = 'none'
@@ -104,6 +133,10 @@
       download.removeAttribute('rel')
     }
 
+    if (modal.getAttribute('aria-hidden') !== 'false') {
+      returnFocusElement = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    }
+
     modal.setAttribute('aria-hidden', 'false')
     document.body.classList.add('certificate-pdf-open')
     const closeButton = modal.querySelector('.certificate-pdf-close')
@@ -113,10 +146,14 @@
   const closeModal = () => {
     const modal = document.getElementById(MODAL_ID)
     if (!modal) return
+    const wasOpen = modal.getAttribute('aria-hidden') === 'false'
     modal.setAttribute('aria-hidden', 'true')
     document.body.classList.remove('certificate-pdf-open')
     const frame = modal.querySelector('#certificate-pdf-frame')
     if (frame instanceof HTMLIFrameElement) frame.src = 'about:blank'
+
+    if (wasOpen && returnFocusElement?.isConnected) returnFocusElement.focus()
+    returnFocusElement = null
   }
 
   const prepareCertificates = () => {
@@ -157,7 +194,8 @@
 
   document.addEventListener('click', handleView)
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeModal()
+    const modal = document.getElementById(MODAL_ID)
+    if (event.key === 'Escape' && modal?.getAttribute('aria-hidden') === 'false') closeModal()
   })
 
   if (document.readyState === 'loading') {
