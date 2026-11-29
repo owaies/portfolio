@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { isEmailWithinByteLimit } from '@/lib/contact-validation.mjs'
 import { createClient } from '@/lib/supabase/server'
 
 const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -35,7 +36,7 @@ export async function POST(request: Request) {
     if (
       !name ||
       name.length > limits.name ||
-      sender.length > 254 ||
+      !isEmailWithinByteLimit(sender) ||
       !email.test(sender) ||
       !subject ||
       subject.length > limits.subject ||
