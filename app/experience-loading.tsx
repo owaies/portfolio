@@ -23,14 +23,7 @@ export default function ExperienceLoadingScreen({ active }: { active: UIExperien
   }, [active])
 
   useEffect(() => {
-    if (isAdminRoute) setVisible(false)
-  }, [isAdminRoute])
-
-  useEffect(() => {
-    if (window.location.pathname.startsWith('/admin')) {
-      setVisible(false)
-      return
-    }
+    if (isAdminRoute) return
 
     let disposed = false
     let ready = false
@@ -71,7 +64,7 @@ export default function ExperienceLoadingScreen({ active }: { active: UIExperien
       window.clearTimeout(hard)
       if (hideTimer !== null) window.clearTimeout(hideTimer)
     }
-  }, [experience])
+  }, [experience, isAdminRoute])
 
   if (isAdminRoute || !visible) return null
   const copy = LOADING_COPY[experience]

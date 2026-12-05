@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 import './globals.css'
 
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
@@ -20,9 +21,9 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               <button type="button" onClick={() => reset()} className="rounded-full bg-white px-5 py-3 font-semibold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
                 Try Again
               </button>
-              <a href="/" className="rounded-full border border-white/10 px-5 py-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
+              <Link href="/" className="rounded-full border border-white/10 px-5 py-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
                 Back to Home
-              </a>
+              </Link>
             </div>
           </section>
         </main>

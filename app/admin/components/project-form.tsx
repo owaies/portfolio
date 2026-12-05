@@ -24,10 +24,11 @@ export default function ProjectForm({ editing, onClose, onSubmit, busy }: Props)
   const [icon, setIcon] = useState<Project['icon']>(editing.icon ?? null)
   const [technologies, setTechnologies] = useState(Array.isArray(editing.technologies) ? editing.technologies.join(', ') : '')
   const [displayOrder, setDisplayOrder] = useState(String(editing.display_order ?? 0))
-  const [thumbnail, setThumbnail] = useState(String(editing.thumbnail ?? ''))
+  const thumbnail = String(editing.thumbnail ?? '')
   const [forgeColor, setForgeColor] = useState(String(editing.accent_color ?? '#00D4FF').toUpperCase())
   const [selectedImage, setSelectedImage] = useState<File | null>(null)
-  const [imagePreview, setImagePreview] = useState(String(editing.thumbnail ?? ''))
+  const [objectUrl, setObjectUrl] = useState('')
+  const imagePreview = objectUrl || thumbnail
   const [uploadError, setUploadError] = useState('')
   const [errors, setErrors] = useState<Partial<Record<ProjectField, string>>>({})
   const [submitError, setSubmitError] = useState('')
@@ -39,17 +40,15 @@ export default function ProjectForm({ editing, onClose, onSubmit, busy }: Props)
   }, [busy, onClose])
 
   useEffect(() => {
-    if (!selectedImage) { setImagePreview(thumbnail); return }
-    const objectUrl = URL.createObjectURL(selectedImage)
-    setImagePreview(objectUrl)
-    return () => URL.revokeObjectURL(objectUrl)
-  }, [selectedImage, thumbnail])
+    return () => { if (objectUrl) URL.revokeObjectURL(objectUrl) }
+  }, [objectUrl])
 
   const handleImageChange = (file: File | null) => {
     setUploadError('')
-    if (!file) return setSelectedImage(null)
+    if (!file) { setObjectUrl(''); setSelectedImage(null); return }
     if (!file.type.startsWith('image/')) return setUploadError('Please select an image file.')
     if (file.size > 10 * 1024 * 1024) return setUploadError('Project images must be 10 MB or smaller.')
+    setObjectUrl(URL.createObjectURL(file))
     setSelectedImage(file)
   }
 

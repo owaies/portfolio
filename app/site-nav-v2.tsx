@@ -25,7 +25,11 @@ export default function SiteNavV2({ activeExperience }: { activeExperience: UIEx
   useEffect(() => { const update=()=>setCompact(window.innerWidth<=900); update(); window.addEventListener("resize",update); return()=>window.removeEventListener("resize",update)},[])
   useEffect(() => { const update=()=>setObsidian(isUIExperienceId(document.body.dataset.uiExperience) ? document.body.dataset.uiExperience === "obsidian-forge" : activeExperience === "obsidian-forge"); update(); const obs=new MutationObserver(update); obs.observe(document.body,{attributes:true,attributeFilter:["data-ui-experience"]}); return()=>obs.disconnect() },[pathname, activeExperience])
   useEffect(() => { document.body.classList.toggle("nav-menu-open",open); return()=>document.body.classList.remove("nav-menu-open") },[open])
-  useEffect(() => setOpen(false),[pathname])
+  const [menuPath, setMenuPath] = useState(pathname)
+  if (menuPath !== pathname) {
+    setMenuPath(pathname)
+    setOpen(false)
+  }
   if(pathname.startsWith("/admin")) return null
   const navigateTo=(target:string)=>{const section=document.getElementById(target);if(!section)return;const navOffset=compact?54:58;window.scrollTo({top:Math.max(0,section.getBoundingClientRect().top+window.scrollY-navOffset),behavior:"smooth"});window.history.replaceState(null,"",target==="home"?"#home":`#${target}`);setOpen(false)}
   const handle=(e:React.MouseEvent<HTMLAnchorElement>,target:string)=>{e.preventDefault();navigateTo(target)}
