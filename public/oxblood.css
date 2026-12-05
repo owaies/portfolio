@@ -3,7 +3,7 @@
 .ox-site :is(section,footer){scroll-margin-top:6rem}
 .ox-hero{position:relative;isolation:isolate;min-height:clamp(32rem,46vw,49rem);background:var(--wine);color:var(--cream);display:flex;align-items:center;perspective:1200px;padding:6rem 6vw 3.5rem;overflow:hidden}
 .ox-art{position:absolute;inset:0 0 -4% 32%;z-index:-1;transform-origin:right center}
-.ox-art img{object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 17%)}
+.ox-art > img{object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 17%)}
 .ox-intro h1{font-size:clamp(4.4rem,8.4vw,10rem);line-height:.88}
 .ox-intro p{font-size:clamp(.95rem,1.4vw,1.45rem);margin:1.2rem 0 1.6rem}
 .ox-site .ox-primary,.ox-guide button{display:inline-flex;align-items:center;gap:.8rem;background:var(--blush);color:var(--wine);padding:.7rem 1.15rem;border-radius:.55rem;font-weight:750;text-decoration:none}
@@ -21,10 +21,29 @@
 .ox-site footer{background:var(--wine);color:var(--cream)}.ox-site footer .ox-links{margin-top:1rem}.ox-site :focus-visible{outline:3px solid #ad486b;outline-offset:3px}
 body[data-ui-experience="oxblood"] .target-nav,body[data-ui-experience="oxblood"] .target-mobile-menu{background:#480d22!important;color:#fff3dd!important}
 body[data-ui-experience="oxblood"] .target-nav :is(a,button,.target-brand){color:#fff3dd!important}body[data-ui-experience="oxblood"] .ui-experience-panel{background:#380d1e!important}
-@media(max-width:700px){.ox-hero{align-items:flex-start;min-height:39rem;padding:6rem 6vw 0}.ox-art{inset:42% -5% 0 0}.ox-art img{object-fit:cover;mask-image:linear-gradient(to bottom,transparent,#000 20%)}.ox-intro h1{font-size:4.25rem}.ox-intro p{margin:.65rem 0}.ox-guide{display:grid;grid-template-columns:1fr 1fr;font-size:.85rem}.ox-guide button{grid-column:1/-1;justify-content:center}.ox-spread,.ox-projects article{grid-template-columns:1fr}.ox-pager{gap:.25rem}.ox-projects article{padding-bottom:1rem}}
+@media(max-width:700px){.ox-hero{align-items:flex-start;min-height:39rem;padding:6rem 6vw 0}.ox-art{inset:42% -5% 0 0}.ox-art > img{object-fit:cover;mask-image:linear-gradient(to bottom,transparent,#000 20%)}.ox-intro h1{font-size:4.25rem}.ox-intro p{margin:.65rem 0}.ox-guide{display:grid;grid-template-columns:1fr 1fr;font-size:.85rem}.ox-guide button{grid-column:1/-1;justify-content:center}.ox-spread,.ox-projects article{grid-template-columns:1fr}.ox-pager{gap:.25rem}.ox-projects article{padding-bottom:1rem}}
 
 @media(prefers-reduced-motion:no-preference){
-  .ox-art img,.ox-preview{transition:transform .18s ease-out}
-  .ox-grabbed .ox-art img,.ox-grabbed .ox-preview{transform:perspective(1000px) rotateY(var(--ox-drag,0deg)) scale(1.02)}
+  .ox-art > img,.ox-preview{transition:transform .18s ease-out}
+  .ox-grabbed .ox-art > img,.ox-grabbed .ox-preview{transform:perspective(1000px) rotateY(var(--ox-drag,0deg)) scale(1.02)}
   .ox-site .ox-primary:hover{transform:translateY(-2px)}
+}
+
+.ox-byline{display:flex;align-items:center;gap:.85rem;margin:1.2rem 0 1.5rem}
+.ox-byline img{width:clamp(3.6rem,6vw,5.25rem);aspect-ratio:1;height:auto;object-fit:cover;object-position:center 33%;border:2px solid #ffd8e3;border-radius:50%}
+.ox-intro .ox-byline p{margin:0;color:var(--cream);line-height:1.35}
+.ox-byline strong,.ox-byline span{display:block}
+.ox-byline span{font-size:.9em;color:#ffd8e3}
+.ox-art-project{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 clamp(1rem,4vw,4rem) 5%;text-decoration:none;color:#fff3dd}
+.ox-slide-caption{display:inline-flex;align-items:center;gap:.7rem;max-width:100%;padding:.45rem .8rem .45rem .45rem;border:1px solid #edabbc;border-radius:.6rem;background:#480d22;line-height:1.25;font-weight:700}
+.ox-slide-caption img{width:3.5rem;height:2.4rem;object-fit:cover;border-radius:.3rem}
+.ox-art-project:is(:hover,:focus-visible) .ox-slide-caption{background:#762741;outline:2px solid #fff3dd}
+.ox-journey{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+.ox-credential-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));column-gap:1.6rem}
+.ox-credential-list h3{font-size:clamp(1.35rem,2vw,2rem);line-height:1.1}
+@media(max-width:700px){
+ .ox-journey{grid-template-columns:1fr}
+ .ox-byline{margin:.7rem 0 1rem}
+ .ox-art{inset:52% 0 0}
+ .ox-art-project{padding:0 6vw 1rem}
 }
