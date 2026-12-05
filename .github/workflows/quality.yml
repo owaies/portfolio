@@ -30,4 +30,4 @@ jobs:
       - name: Production build
         run: npm run build
       - name: Check populated portfolio card layouts in Chrome
-        run: node --test tests/portfolio-layout.test.cjs
+        run: node --test tests/portfolio-layout.test.mjs

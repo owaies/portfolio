@@ -1,12 +1,16 @@
-const { test } = require('node:test')
-const assert = require('node:assert/strict')
-const { readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync } = require('node:fs')
-const { execFileSync } = require('node:child_process')
-const { tmpdir } = require('node:os')
-const path = require('node:path')
-const ts = require('typescript')
-const React = require('react')
-const { renderToStaticMarkup } = require('react-dom/server')
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import ts from 'typescript'
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
 
 test('populated Organic Intelligence cards reflow without covering text or links', () => {
   const temp = mkdtempSync(path.join(tmpdir(), 'portfolio-layout-'))
