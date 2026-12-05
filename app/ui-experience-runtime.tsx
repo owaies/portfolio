@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import type { UIExperienceId } from '@/lib/ui-experiences'
+import { isUIExperienceId, type UIExperienceId } from '@/lib/ui-experiences'
 
 const CHROME: Record<UIExperienceId, { theme: string; scheme: string }> = {
   'digital-architecture': { theme: '#f7faff', scheme: 'light' },
   'organic-intelligence': { theme: '#081c14', scheme: 'dark' },
   'neural-interface': { theme: '#061021', scheme: 'dark' },
+  'field-notes': { theme: '#FFF1B8', scheme: 'light' },
   'obsidian-forge': { theme: '#08090b', scheme: 'dark' },
 }
 const ADMIN_CHROME = { theme: '#030407', scheme: 'dark' }
@@ -72,12 +73,7 @@ export default function UIExperienceRuntime({ active }: { active: UIExperienceId
       }
 
       const preview = new URLSearchParams(window.location.search).get('ui-preview')
-      if (
-        preview === 'digital-architecture' ||
-        preview === 'organic-intelligence' ||
-        preview === 'neural-interface' ||
-        preview === 'obsidian-forge'
-      ) {
+      if (isUIExperienceId(preview)) {
         applyChrome(preview)
       } else {
         applyChrome(activeRef.current)

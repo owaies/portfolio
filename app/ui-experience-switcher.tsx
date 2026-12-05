@@ -1,8 +1,8 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 import { Check, Sparkles } from "lucide-react"
-import { UI_EXPERIENCES, type UIExperienceId } from "@/lib/ui-experiences"
+import { isUIExperienceId, UI_EXPERIENCES, type UIExperienceId } from "@/lib/ui-experiences"
 
 const EXPERIENCE_COOKIE = "portfolio-ui-experience"
 const EXPERIENCE_ORDER: UIExperienceId[] = [
@@ -10,6 +10,7 @@ const EXPERIENCE_ORDER: UIExperienceId[] = [
   "organic-intelligence",
   "neural-interface",
   "obsidian-forge",
+  "field-notes",
 ]
 const SCROLL_RESET_KEY = "portfolio-ui-experience-scroll-reset"
 
@@ -27,9 +28,16 @@ function applyPreference(experience: UIExperienceId) {
   history.scrollRestoration = "manual"
 }
 
+function subscribePreview(update: () => void) {
+  window.addEventListener("popstate", update)
+  return () => window.removeEventListener("popstate", update)
+}
+
 export default function UIExperienceSwitcher({ active }: { active: UIExperienceId }) {
   const [open, setOpen] = useState(false)
-  const [current, setCurrent] = useState<UIExperienceId>(active)
+  const [preference, setCurrent] = useState<UIExperienceId>(active)
+  const preview = useSyncExternalStore(subscribePreview, () => new URLSearchParams(location.search).get("ui-preview"), () => null)
+  const current = isUIExperienceId(preview) ? preview : preference
 
   useEffect(() => {
     try {
@@ -53,7 +61,7 @@ export default function UIExperienceSwitcher({ active }: { active: UIExperienceI
   }, [open])
 
   const choose = (experience: UIExperienceId) => {
-    if (experience === current) {
+    if (experience === current && !preview) {
       setOpen(false)
       return
     }

@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import AdminSidebar from '../admin-sidebar'
 import UIExperienceManager from './manager'
 import { createClient } from '@/lib/supabase/server'
-import { DEFAULT_UI_EXPERIENCE, isUIExperienceId, type UIExperienceId } from '@/lib/ui-experiences'
+import { DEFAULT_UI_EXPERIENCE, UI_EXPERIENCES, isUIExperienceId, type UIExperienceId } from '@/lib/ui-experiences'
 
 export default async function UIExperiencePage() {
   const supabase = await createClient()
@@ -11,7 +11,7 @@ export default async function UIExperiencePage() {
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', claims.claims.sub).maybeSingle()
   if (profile?.role !== 'admin') redirect('/admin/login')
 
-  const experienceKeys = ['digital-architecture', 'organic-intelligence', 'neural-interface'] as UIExperienceId[]
+  const experienceKeys = Object.keys(UI_EXPERIENCES) as UIExperienceId[]
   const keys = ['active_ui_experience', ...experienceKeys.map(id => `profile_image_${id}`)]
   const { data } = await supabase.from('site_content').select('key,value').in('key', keys)
   const activeValue = data?.find(row => row.key === 'active_ui_experience')?.value
