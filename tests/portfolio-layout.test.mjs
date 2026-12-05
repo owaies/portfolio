@@ -24,7 +24,7 @@ test('populated Organic Intelligence cards reflow without covering text or links
   const card = (component, props) => renderToStaticMarkup(React.createElement(component, props))
   const project = { title: 'AI Job Tracker', short_description: 'Track applications and follow up on interviews.', technologies: ['Python'], live_demo_url: '/', github_url: '/', deployment_type: 'deployed' }
   const education = { degree: 'PUC in Science (PCMB)', institution: 'Imperial PU College of Commerce & Science, Shimoga, Karnataka', period: '2021–2023', details: 'Total: 493 · Percentage: 82.17%' }
-  const projects = [null, 'data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='18'/%3E'].map(thumbnail => card(moduleExports.ProjectCard, {project: {...project, thumbnail}})).join('')
+  const projects = [null, 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='].map(thumbnail => card(moduleExports.ProjectCard, {project: {...project, thumbnail}})).join('')
   const cssRoot = '.next/static'
   const compiled = readdirSync(cssRoot, {recursive:true}).filter(p => p.endsWith('.css')).map(p => readFileSync(path.join(cssRoot,p),'utf8'))
   const layout = readFileSync('app/layout.tsx', 'utf8')
