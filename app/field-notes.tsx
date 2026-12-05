@@ -26,7 +26,7 @@ function ProjectEntry({ project, number }: { project: Project; number: number })
   return <article className="fn-entry" id={`entry-${project.id}`}>
     <header><span className="fn-index">Entry {String(number).padStart(2, "0")}</span>
       {Number.isFinite(date.getTime()) && <time dateTime={project.created_at}>{date.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })}</time>}</header>
-    {project.thumbnail && <div className="fn-screenshot"><Image src={project.thumbnail} alt={`${project.title} preview`} fill sizes="(max-width: 720px) 100vw, 42vw" unoptimized /></div>}
+    {project.thumbnail && <div className="fn-screenshot"><Image src={project.thumbnail} alt={`${project.title} preview`} fill sizes="(max-width: 720px) 100vw, 42vw" unoptimized /><button className="fn-expand" type="button" aria-label={`Enlarge ${project.title} screenshot`} aria-haspopup="dialog">Enlarge ↗</button></div>}
     <h3>{project.title}</h3>{summary && <p>{summary}</p>}
     {notes.length > 0 && <details><summary>Project annotations</summary><ol>{notes.map(note => <li key={note}>{note}</li>)}</ol></details>}
     <div className="fn-links">
@@ -50,6 +50,14 @@ export default function FieldNotes({ content, portrait, projects, skills, educat
         </div>
         <figure className="fn-print"><div><Image src={portrait} alt="Mohammed Owaies" fill sizes="(max-width: 720px) 80vw, 35vw" unoptimized priority /></div><figcaption>{content.about_role}<span>{content.about_company}</span></figcaption></figure>
       </section>
+      <nav className="fn-chapters" aria-label="Notebook chapters">
+        {[["projects","Entries"],["about-copy","Profile"],["experience","Journey"],["contact","Contact"]].map(([id,label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        <span className="fn-reading-track" aria-hidden="true"><i/></span>
+      </nav>
+      <dialog className="fn-viewer" aria-label="Project screenshot">
+        <form method="dialog"><strong className="fn-viewer-title"/><button type="submit" autoFocus>Close ×</button></form>
+        <div className="fn-viewer-image"/>
+      </dialog>
       {unavailable && <p role="status" className="fn-status">Some published records are unavailable in this environment.</p>}
       <section id="projects"><h2>Project entries</h2>
         {entries.length ? <div className="fn-entries">{entries.map((p,i) => <ProjectEntry key={p.id} project={p} number={i+1}/>)}</div> : <p>Project entries will appear here when available.</p>}
