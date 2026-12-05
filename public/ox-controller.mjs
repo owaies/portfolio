@@ -54,7 +54,7 @@ class HandTracker extends HTMLElement {
     this.raf=requestAnimationFrame(()=>this.frame())
   }
   track(points){
-    if(!points){this.cursor.hidden=true;this.grab=null;this.x=null;return}
+    if(!points){this.cursor.hidden=true;this.resetGrip();this.x=null;return}
     const finger=points[8], palm=Math.max(.04,distance(points[0],points[9]))
     const x=clamp((1-finger.x-.12)/.76)* (innerWidth-1), y=clamp((finger.y-.12)/.76)*(innerHeight-1)
     this.y=this.x==null?y:this.y*.55+y*.45
@@ -67,8 +67,13 @@ class HandTracker extends HTMLElement {
     const pinched=ratio<(this.grab ? .48 : .32)
     if(pinched && !this.grab)this.grab={active:true,x:this.x,target,deck:!!over?.closest('#projects,.ox-hero')}
     this.cursor.classList.toggle("gripping",pinched)
+    if(this.grab?.deck){
+      const surface=document.querySelector(".ox-site")
+      surface?.classList.toggle("ox-grabbed",pinched)
+      surface?.style.setProperty("--ox-drag",Math.max(-12,Math.min(12,(this.x-this.grab.x)/innerWidth*45))+"deg")
+    }
     if(!pinched && this.grab){
-      const held=this.grab;this.grab=null
+      const held=this.grab;this.resetGrip()
       if(held.deck && Math.abs(this.x-held.x)>innerWidth*.12)document.querySelector(this.x<held.x?'[data-ox-next]':'[data-ox-prev]')?.click()
       else if(target && target===held.target && Math.abs(this.x-held.x)<50)target.click()
       return
@@ -79,7 +84,14 @@ class HandTracker extends HTMLElement {
       if(Math.abs(offset)>.12)window.scrollBy({top:Math.sign(offset)*(Math.abs(offset)-.12)*105,behavior:"instant"})
     }
   }
+  resetGrip(){
+    this.grab=null
+    const surface=document.querySelector(".ox-site")
+    surface?.classList.remove("ox-grabbed")
+    surface?.style.removeProperty("--ox-drag")
+  }
   stop(){
+    this.resetGrip()
     this.events?.abort()
     cancelAnimationFrame(this.raf)
     this.stream?.getTracks().forEach(t=>t.stop())
