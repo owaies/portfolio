@@ -74,11 +74,19 @@ test('Field Notes keeps entries readable and annotations operable across viewpor
       skills:[], education:[], experience:[], certificates:[], languages:[], resume:null, unavailable:false,
     }))
     const styles = portfolioStyles()
-    const checks = `const errors=[]; const entry=document.querySelector('.fn-entry');
+    const interactionCode = ts.transpileModule(readFileSync('app/notebook-interactions.ts','utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
+    const checks = `const exports={}; ${interactionCode}; exports.bindNotebook(document.querySelector('.field-notes'));
+      const errors=[]; const entry=document.querySelector('.fn-entry');
       if(document.documentElement.scrollWidth>innerWidth+1) errors.push('horizontal overflow');
       if(entry.querySelector('.fn-screenshot').getBoundingClientRect().bottom>entry.querySelector('h3').getBoundingClientRect().top+1) errors.push('image overlaps heading');
       entry.querySelector('summary').click();
       if(!entry.querySelector('details').open || !entry.querySelector('li').getBoundingClientRect().height) errors.push('annotation hidden');
+      entry.querySelector('.fn-expand').click();
+      const viewer=document.querySelector('.fn-viewer');
+      if(!viewer.open || !viewer.querySelector('img')) errors.push('screenshot viewer failed');
+      viewer.close();
+      document.querySelector('.fn-chapters a').click();
+      if(location.hash!=='#projects') errors.push('chapter link failed');
       if(!document.querySelector(document.querySelector('.fn-button').getAttribute('href'))) errors.push('missing featured entry');
       parent.document.body.dataset.result=errors.join(',') || 'pass'`
     for(const width of [320,768,1440]) checkViewport(temp,width,'field-notes',styles,fixture,checks)
