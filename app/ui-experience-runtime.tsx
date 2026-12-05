@@ -7,6 +7,7 @@ const CHROME: Record<UIExperienceId, { theme: string; scheme: string }> = {
   'digital-architecture': { theme: '#f7faff', scheme: 'light' },
   'organic-intelligence': { theme: '#081c14', scheme: 'dark' },
   'neural-interface': { theme: '#061021', scheme: 'dark' },
+  'oxblood': { theme:'#480D22', scheme:'light' },
   'field-notes': { theme: '#FFF1B8', scheme: 'light' },
   'obsidian-forge': { theme: '#08090b', scheme: 'dark' },
 }
