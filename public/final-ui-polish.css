@@ -342,3 +342,61 @@ body[data-ui-experience] .target-site .target-certificate-grid .target-certifica
   .target-language-card > div { flex-direction: column; }
   .target-site .target-footer > div:first-child { flex-wrap: wrap; }
 }
+
+/* Keep CMS content in normal flow regardless of the selected art direction. */
+.target-site .portfolio-project, .target-site .portfolio-education {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--reading-copy) 25%, transparent);
+  border-radius: 1.25rem;
+  background: var(--reading-surface);
+  color: var(--reading-title);
+}
+.target-site .portfolio-project { display: flex; flex-direction: column; overflow: hidden; }
+.portfolio-project-media {
+  position: relative; isolation: isolate; aspect-ratio: 16 / 9; flex: none;
+  display: grid; place-items: center; overflow: hidden;
+  color: var(--reading-accent);
+  background: color-mix(in srgb, var(--reading-accent) 10%, var(--reading-surface));
+}
+.portfolio-project-media img { object-fit: cover; }
+.target-site .portfolio-project-body {
+  display: flex; flex-direction: column; flex: 1; gap: .75rem;
+  min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); overflow-wrap: break-word;
+}
+.target-site .portfolio-project-body h3, .target-site .portfolio-education h3 {
+  margin: 0; font-size: 1.125rem; line-height: 1.35; color: var(--reading-title);
+}
+.target-site .portfolio-project-body p, .target-site .portfolio-education p {
+  margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--reading-copy);
+}
+.portfolio-project-body small, .education-period { color: var(--reading-copy); font-size: .8125rem; }
+.portfolio-project-body ul, .portfolio-project-actions, .education-period { display: flex; flex-wrap: wrap; gap: .5rem .75rem; }
+.portfolio-project-body ul { list-style: none; margin: 0; padding: 0; }
+.portfolio-project-body li { font-size: .8125rem; color: var(--reading-copy); }
+.portfolio-project-actions { margin-top: auto; padding-top: .5rem; }
+.target-site .portfolio-project-actions a {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem;
+  padding: .35rem .85rem; border: 1px solid currentColor; border-radius: 2rem;
+  font-size: .875rem; color: var(--reading-accent); text-decoration: none;
+}
+.target-site .portfolio-education { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; padding: 1.35rem; }
+.portfolio-education > svg { color: var(--reading-accent); }
+.target-site .portfolio-education .education-result { font-weight: 600; color: var(--reading-title); }
+body[data-ui-experience] .target-site #skills .target-skill > div:first-child span {
+  color: var(--reading-title) !important; opacity: 1 !important; font-size: .9375rem !important;
+}
+body[data-ui-experience] .target-site #languages .target-language-card > div {
+  justify-content: flex-start !important; gap: .5rem 1rem !important;
+}
+body[data-ui-experience] .target-site #languages .target-language-card > div :is(b, span) {
+  font-size: .9375rem !important; line-height: 1.5 !important; opacity: 1 !important;
+  color: var(--reading-title) !important;
+}
+body[data-ui-experience] .target-site #languages .target-language-card > div span {
+  color: var(--reading-copy) !important; margin: 0 !important;
+}
+.target-site .target-about-main > p { max-inline-size: 70ch !important; text-wrap: pretty; }
+.target-site .target-section { scroll-margin-top: 5.5rem; }
+
+.target-site .portfolio-education > :is(h3, p, .education-period) { width: 100%; min-width: 0; overflow-wrap: break-word; }
