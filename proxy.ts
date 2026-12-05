@@ -1,13 +1,11 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-const ADMIN_EMAIL = 'owaies786@gmail.com'
-
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request })
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)!,
     {
       cookies: {
         getAll: () => request.cookies.getAll(),
@@ -21,16 +19,15 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  await supabase.auth.getClaims()
+  const { data } = await supabase.auth.getClaims()
 
   const pathname = request.nextUrl.pathname
   const isProtectedAdminRoute = pathname.startsWith('/admin') && pathname !== '/admin/login'
 
   if (isProtectedAdminRoute) {
-    const { data } = await supabase.auth.getClaims()
-    const email = typeof data?.claims?.email === 'string' ? data.claims.email.toLowerCase() : ''
+    const authorized = data?.claims && (await supabase.rpc('is_admin')).data === true
 
-    if (!data?.claims || email !== ADMIN_EMAIL) {
+    if (!authorized) {
       return NextResponse.redirect(new URL('/admin/login', request.url))
     }
   }

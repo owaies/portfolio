@@ -15,7 +15,7 @@ const links = [
   { label: "Certificates", target: "certificates" },
   { label: "Contact", target: "contact" },
 ]
-const ofLabels: Record<string,string> = { home:"Work", "about-copy":"About", projects:"Work", skills:"Tools", experience:"Journey", certificates:"Achievements", contact:"Contact" }
+const ofLabels: Record<string,string> = { home:"Home", "about-copy":"About", projects:"Work", skills:"Tools", experience:"Journey", certificates:"Achievements", contact:"Contact" }
 
 export default function SiteNavV2({ activeExperience }: { activeExperience: UIExperienceId }) {
   const pathname = usePathname()

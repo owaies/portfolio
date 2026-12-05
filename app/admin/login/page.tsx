@@ -5,8 +5,6 @@ import { useRouter } from 'next/navigation'
 import { Eye, EyeOff } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
-const ADMIN_EMAIL = 'owaies786@gmail.com'
-
 export default function AdminLogin() {
   const router = useRouter()
   const [email, setEmail] = useState('')
@@ -23,14 +21,8 @@ export default function AdminLogin() {
     setError('')
     setResetMessage('')
 
-    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
-      setError('This admin account is restricted to the configured administrator email.')
-      setLoading(false)
-      return
-    }
-
     const supabase = createClient()
-    const { error } = await supabase.auth.signInWithPassword({ email: ADMIN_EMAIL, password })
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
 
     if (error) {
       setError(error.message)
@@ -38,7 +30,14 @@ export default function AdminLogin() {
       return
     }
 
-    router.push('/admin')
+    const { data: authorized } = await supabase.rpc('is_admin')
+    if (authorized !== true) {
+      await supabase.auth.signOut()
+      setError('Unable to access the admin dashboard with this account.')
+      setLoading(false)
+      return
+    }
+    router.replace('/admin')
   }
 
   async function resetPassword() {
@@ -47,14 +46,14 @@ export default function AdminLogin() {
     setResetLoading(true)
 
     const supabase = createClient()
-    const { error } = await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL, {
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
       redirectTo: `${window.location.origin}/auth/reset-password`,
     })
 
     if (error) {
       setError(error.message)
     } else {
-      setResetMessage(`A password reset email has been sent to ${ADMIN_EMAIL}.`)
+      setResetMessage('If this address has an account, check your inbox for a reset link.')
     }
 
     setResetLoading(false)
@@ -109,7 +108,7 @@ export default function AdminLogin() {
         <button
           type="button"
           onClick={resetPassword}
-          disabled={resetLoading}
+          disabled={resetLoading || !email.trim()}
           className="mt-3 w-full rounded-xl border border-white/10 p-3 text-slate-300 transition hover:border-cyan-300/40 hover:text-white disabled:opacity-60"
         >
           {resetLoading ? 'Sending reset email…' : 'Forgot password?'}
