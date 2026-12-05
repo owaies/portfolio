@@ -179,3 +179,24 @@
   #experience-loading-screen.is-fading { transition:opacity 180ms ease; filter:none; transform:none; }
   .experience-loader-atmosphere,.experience-loader-grid,.experience-loader-line span,.experience-loader-line::after,.experience-loader-progress span,.experience-loader-scene,.experience-loader-content,.architecture-loader span,.architecture-floor,.architecture-beam,.organic-core,.organic-loader i,.organic-ring,.neural-core,.neural-loader span,.neural-ring,.forge-core,.forge-loader span,.forge-ring { animation:none !important; }
 }
+
+#experience-loading-screen:is(.experience-loading-field-notes,.experience-loading-oxblood) {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.8rem;
+}
+#experience-loading-screen.experience-loading-field-notes {background:#fff2dc;color:#52213a}
+#experience-loading-screen.experience-loading-oxblood {background:radial-gradient(ellipse at 50% 40%,#762640,#35091b 68%);color:#ffdfeb}
+:is(.experience-loading-field-notes,.experience-loading-oxblood) .experience-loader-scene {width:9rem;height:6.5rem;animation:none;transform:none}
+:is(.experience-loading-field-notes,.experience-loading-oxblood) .experience-loader-content {margin:0;animation:none}
+:is(.experience-loading-field-notes,.experience-loading-oxblood) :is(.experience-loader-mark,.experience-loader-content p){color:inherit}
+.loader-folio{position:relative;width:7.5rem;height:5rem;perspective:400px}
+.loader-folio i{position:absolute;inset:0;border:1px solid;border-radius:.45rem;transform-origin:12% 88%;transform:rotate(var(--fan));box-shadow:0 .3rem .7rem #23051625}
+.loader-folio i:nth-child(1){--fan:-16deg}
+.loader-folio i:nth-child(2){--fan:-3deg}
+.loader-folio i:nth-child(3){--fan:10deg}
+.experience-loading-oxblood .loader-folio i{background:linear-gradient(120deg,#fff1faad,#ad5572d9 60%,#e8a0b8);border-color:#ffd3e4}
+.experience-loading-field-notes .loader-folio i{border-radius:.1rem;background:repeating-linear-gradient(#fff4dc 0 10px,#e6c7b5 10px 11px);border-color:#66384c}
+.experience-loading-field-notes .loader-folio i:last-child{border-left:8px solid #a34151}
+@media(prefers-reduced-motion:no-preference){
+  .loader-folio i{animation:folioOpen .75s cubic-bezier(.18,.78,.23,1) both}
+  @keyframes folioOpen{from{transform:translateY(.65rem) rotate(0) rotateY(-42deg)}to{transform:rotate(var(--fan))}}
+}

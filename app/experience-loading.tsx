@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { usePathname } from 'next/navigation'
-import { DEFAULT_UI_EXPERIENCE, isUIExperienceId, type UIExperienceId } from '@/lib/ui-experiences'
+import { useEffect, useState } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { isUIExperienceId, type UIExperienceId } from '@/lib/ui-experiences'
 
 const LOADING_COPY: Record<UIExperienceId, { label: string; sublabel: string }> = {
   'digital-architecture': { label: 'DIGITAL ARCHITECTURE', sublabel: 'Constructing your workspace' },
@@ -18,57 +18,48 @@ export default function ExperienceLoadingScreen({ active }: { active: UIExperien
   const isAdminRoute = pathname.startsWith('/admin')
   const [visible, setVisible] = useState(() => !isAdminRoute)
   const [fading, setFading] = useState(false)
-  const experience = useMemo<UIExperienceId>(() => {
-    if (typeof window === 'undefined') return active
-    const preview = new URLSearchParams(window.location.search).get('ui-preview')
-    return isUIExperienceId(preview) ? preview : active
-  }, [active])
+  const preview = useSearchParams().get('ui-preview')
+  const experience = isUIExperienceId(preview) ? preview : active
 
   useEffect(() => {
     if (isAdminRoute) return
 
     let disposed = false
-    let ready = false
+    let hiding = false
     const startedAt = performance.now()
     const minDuration = 900
     const maxDuration = 2400
     let hideTimer: number | null = null
 
+    let exitTimer: number | null = null
     const hide = () => {
-      if (disposed) return
+      if (disposed || hiding) return
+      hiding = true
       setFading(true)
-      window.setTimeout(() => { if (!disposed) setVisible(false) }, 900)
-    }
-
-    const finish = () => {
-      if (!ready || disposed) return
-      const remaining = Math.max(0, minDuration - (performance.now() - startedAt))
-      hideTimer = window.setTimeout(hide, remaining)
+      exitTimer = window.setTimeout(() => setVisible(false), 560)
     }
 
     const markReady = () => {
-      if (ready || disposed) return
-      ready = true
-      finish()
+      if (disposed || hiding) return
+      const remaining = Math.max(0, minDuration - (performance.now() - startedAt))
+      hideTimer = window.setTimeout(hide, remaining)
     }
 
     if (document.readyState === 'complete') markReady()
     else window.addEventListener('load', markReady, { once: true })
 
-    const hard = window.setTimeout(() => {
-      ready = true
-      hide()
-    }, maxDuration)
+    const hard = window.setTimeout(hide, maxDuration)
 
     return () => {
       disposed = true
       window.removeEventListener('load', markReady)
       window.clearTimeout(hard)
       if (hideTimer !== null) window.clearTimeout(hideTimer)
+      if (exitTimer !== null) window.clearTimeout(exitTimer)
     }
   }, [experience, isAdminRoute])
 
-  if (isAdminRoute || !visible || experience === 'field-notes' || experience === 'oxblood') return null
+  if (isAdminRoute || !visible) return null
   const copy = LOADING_COPY[experience]
 
   return (
@@ -79,6 +70,8 @@ export default function ExperienceLoadingScreen({ active }: { active: UIExperien
       <div className="experience-loader-vignette" />
 
       <div className="experience-loader-scene" aria-hidden="true">
+        {(experience === 'oxblood' || experience === 'field-notes') &&
+          <div className="loader-folio"><i/><i/><i/></div>}
         {experience === 'digital-architecture' && <div className="architecture-loader"><div className="architecture-floor"/><span/><span/><span/><span/><span/><i className="architecture-beam architecture-beam-a"/><i className="architecture-beam architecture-beam-b"/></div>}
         {experience === 'organic-intelligence' && <div className="organic-loader"><div className="organic-core"/><i/><i/><i/><i/><i/><i/><span className="organic-ring organic-ring-a"/><span className="organic-ring organic-ring-b"/></div>}
         {experience === 'neural-interface' && <div className="neural-loader"><div className="neural-core"/><span/><span/><span/><span/><span/><span/><span/><span/><i className="neural-ring neural-ring-a"/><i className="neural-ring neural-ring-b"/></div>}

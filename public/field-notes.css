@@ -18,9 +18,8 @@ body[data-ui-experience="field-notes"], .field-notes {
 .fn-deck { max-width:50ch; font-size:clamp(1rem,1.4vw,1.25rem); }
 .field-notes .fn-button { display:inline-flex; align-items:center; justify-content:space-between; gap:1.2rem; background:var(--berry); color:var(--paper); padding:.8rem 1.2rem; margin:1.6rem 0 0; font-weight:700; text-decoration:none; box-shadow:4px 4px var(--orange); }
 .fn-print { transform:rotate(2deg); padding:.7rem; background:var(--pink); border:1px solid var(--ink); box-shadow:8px 8px var(--berry); }
-.fn-print > div { position:relative; aspect-ratio:5/4; overflow:hidden; background:var(--orange); }
-.fn-print img { object-fit:cover; object-position:center 35%; filter:grayscale(1) contrast(1.12); mix-blend-mode:multiply; }
-.fn-print > div::after { content:""; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(var(--ink) .6px,transparent .8px); background-size:3px 3px; opacity:.22; }
+.fn-print > div { position:relative; aspect-ratio:5/4; overflow:hidden; background:var(--paper); }
+.fn-print img { object-fit:cover; object-position:center 35%;  }
 .fn-print figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem 1rem; padding:.7rem .25rem .1rem; }
 .field-notes h2 { font:500 clamp(2.1rem,4vw,4rem)/1.08 Georgia,serif; letter-spacing:-.055em; margin:0 0 1.25rem; }
 .fn-paper > section:not(.fn-cover),.fn-spread,.fn-paper > footer { border-top:2px solid var(--ink); padding-block:clamp(2rem,4vw,3.5rem); }

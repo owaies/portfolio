@@ -6,7 +6,7 @@ import {motion,useReducedMotion,useScroll,useTransform} from "framer-motion"
 import {Hand,Pointer,MoveHorizontal,MousePointerClick,ArrowRight,ChevronLeft,ChevronRight} from "lucide-react"
 import type {Project} from "@/types/portfolio"
 
-export default function MotionDeck({projects}:{projects:Project[]}) {
+export default function MotionDeck({projects,portrait}:{projects:Project[];portrait:string}) {
   const preferred = projects.findIndex(p=>/object detection/i.test(p.title))
   const [index,setIndex]=useState(Math.max(0,preferred))
   const [enabled,setEnabled]=useState(false)
@@ -39,8 +39,17 @@ export default function MotionDeck({projects}:{projects:Project[]}) {
     <section className="ox-hero" ref={hero}>
       <motion.div className="ox-art" style={{y:reduced?0:lift,rotateY:reduced?0:turn}}>
         <Image src="/oxblood-deck.webp" fill priority sizes="(max-width:700px) 100vw, 65vw" alt="A rose-glass hand pinching a frosted project slide"/>
+        {active && <a className="ox-art-project" href={`/projects/${active.slug}`}>
+          <span className="ox-slide-caption" aria-live="polite">
+            {active.thumbnail && <Image src={active.thumbnail} alt="" width={72} height={48} unoptimized/>}
+            <span>{active.title}</span><ArrowRight size={18} aria-hidden/>
+          </span>
+        </a>}
       </motion.div>
-      <div className="ox-intro"><h1>Work in<br/>motion.</h1><p><b>Mohammed Owaies</b> / AI &amp; ML Engineer</p>
+      <div className="ox-intro"><h1>Work in<br/>motion.</h1>
+      <div className="ox-byline"><Image src={portrait} alt="Portrait of Mohammed Owaies" width={84} height={84} priority unoptimized/>
+        <p><strong>Mohammed Owaies</strong><span>AI &amp; ML Engineer</span></p>
+      </div>
       <a className="ox-primary" href="#projects">Explore projects <ArrowRight size={18}/></a></div>
     </section>
     <div className="ox-guide">{[[Pointer,"Point to aim"],[MousePointerClick,"Pinch to open"],[MoveHorizontal,"Drag to browse"],[Hand,"Palm to scroll"]].map(([Icon,label])=>{
