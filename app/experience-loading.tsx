@@ -8,6 +8,7 @@ const LOADING_COPY: Record<UIExperienceId, { label: string; sublabel: string }> 
   'digital-architecture': { label: 'DIGITAL ARCHITECTURE', sublabel: 'Constructing your workspace' },
   'organic-intelligence': { label: 'ORGANIC INTELLIGENCE', sublabel: 'Awakening the living system' },
   'neural-interface': { label: 'NEURAL INTERFACE', sublabel: 'Linking the neural mesh' },
+  'oxblood': { label:'WORK IN MOTION', sublabel:'Opening projects' },
   'field-notes': { label: 'FIELD NOTES', sublabel: 'Opening the notebook' },
   'obsidian-forge': { label: 'OBSIDIAN FORGE', sublabel: 'Igniting the forge' },
 }
@@ -67,7 +68,7 @@ export default function ExperienceLoadingScreen({ active }: { active: UIExperien
     }
   }, [experience, isAdminRoute])
 
-  if (isAdminRoute || !visible || experience === 'field-notes') return null
+  if (isAdminRoute || !visible || experience === 'field-notes' || experience === 'oxblood') return null
   const copy = LOADING_COPY[experience]
 
   return (

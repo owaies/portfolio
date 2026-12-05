@@ -1,4 +1,4 @@
-export type UIExperienceId = 'digital-architecture' | 'organic-intelligence' | 'neural-interface' | 'obsidian-forge' | 'field-notes'
+export type UIExperienceId = 'digital-architecture' | 'organic-intelligence' | 'neural-interface' | 'obsidian-forge' | 'field-notes' | 'oxblood'
 
 export type UIExperience = {
   id: UIExperienceId
@@ -28,6 +28,7 @@ export const UI_EXPERIENCES: Record<UIExperienceId, UIExperience> = {
     description: 'A futuristic technical interface inspired by neural networks, artificial intelligence systems, data visualization, and advanced computing.',
     keywords: ['Dark', 'Futuristic', 'Technical'], accent: '#35e6ff',
   },
+  'oxblood': { id:'oxblood', name:'Work in Motion', icon:'✋', tagline:'Oxblood · gesture portfolio', description:'Explore a dimensional project deck with optional hand controls.', keywords:['Gesture','Oxblood','Interactive'], accent:'#EAA8B6' },
   'field-notes': {
     id: 'field-notes', name: 'Field Notes', icon: '✎', tagline: 'AI/ML ENGINEERING NOTEBOOK',
     description: 'A printed project journal with annotated work, ruled paper and raspberry ink.',
@@ -41,5 +42,5 @@ export const UI_EXPERIENCES: Record<UIExperienceId, UIExperience> = {
 }
 
 export function isUIExperienceId(value: string | null | undefined): value is UIExperienceId {
-  return value === 'digital-architecture' || value === 'organic-intelligence' || value === 'neural-interface' || value === 'obsidian-forge' || value === 'field-notes'
+  return value === 'digital-architecture' || value === 'organic-intelligence' || value === 'neural-interface' || value === 'obsidian-forge' || value === 'field-notes' || value === 'oxblood'
 }

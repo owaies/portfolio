@@ -11,6 +11,7 @@ export const LOADING_EXPERIENCES: Record<UIExperienceId, LoadingExperienceAssets
   'organic-intelligence': { desktop: '', mobile: '' },
   'digital-architecture': { desktop: '', mobile: '' },
   'neural-interface': { desktop: '', mobile: '' },
+  'oxblood': { desktop:'', mobile:'' },
   'field-notes': { desktop: '', mobile: '' },
   'obsidian-forge': { desktop: '', mobile: '' },
 }

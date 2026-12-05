@@ -1,0 +1,30 @@
+.ox-site{--wine:#480d22;--blush:#ffd8e3;--cream:#fff3dd;background:#fbe6e8;color:#391423;font:400 1rem/1.55 system-ui,sans-serif;overflow-x:clip}
+.ox-site :is(h1,h2,h3){font-family:Impact,"Arial Narrow",system-ui,sans-serif;font-weight:900;line-height:.98;letter-spacing:-.055em;margin:0;color:inherit}
+.ox-site :is(section,footer){scroll-margin-top:6rem}
+.ox-hero{position:relative;isolation:isolate;min-height:clamp(32rem,46vw,49rem);background:var(--wine);color:var(--cream);display:flex;align-items:center;perspective:1200px;padding:6rem 6vw 3.5rem;overflow:hidden}
+.ox-art{position:absolute;inset:0 0 -4% 32%;z-index:-1;transform-origin:right center}
+.ox-art img{object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 17%)}
+.ox-intro h1{font-size:clamp(4.4rem,8.4vw,10rem);line-height:.88}
+.ox-intro p{font-size:clamp(.95rem,1.4vw,1.45rem);margin:1.2rem 0 1.6rem}
+.ox-site .ox-primary,.ox-guide button{display:inline-flex;align-items:center;gap:.8rem;background:var(--blush);color:var(--wine);padding:.7rem 1.15rem;border-radius:.55rem;font-weight:750;text-decoration:none}
+.ox-guide{background:#f5c7d2;display:flex;justify-content:space-evenly;align-items:center;gap:1rem;padding:1rem 4vw;flex-wrap:wrap}
+.ox-guide :is(span,button),.ox-links,.ox-pager{display:flex;align-items:center;gap:.55rem}.ox-guide button{border:1px solid currentColor;cursor:pointer}
+.ox-status:not(:empty){position:sticky;top:4.2rem;z-index:9;padding:.45rem 5vw;background:var(--cream);font-size:.88rem}
+.ox-cursor{position:fixed;top:-12px;left:-12px;width:24px;height:24px;border-radius:50%;border:3px solid #fff;outline:3px solid #78062e;box-shadow:0 2px 10px #0008;pointer-events:none;z-index:2147483646}.ox-cursor.gripping{background:#d85586}
+.ox-projects,.ox-spread,.ox-site footer{padding:clamp(1.5rem,4vw,4rem) 6vw}.ox-projects header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b9919a;padding-bottom:1rem}
+.ox-site h2{font-size:clamp(2.2rem,4.2vw,4.5rem)}.ox-site h3{font-size:clamp(1.35rem,2.3vw,2.8rem)}
+.ox-pager button{border:1px solid #865663;background:#fff3dd70;border-radius:.5rem;padding:.5rem;cursor:pointer}.ox-pager button:disabled{opacity:.45}
+.ox-projects article{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:clamp(1rem,4vw,4rem);margin-top:1.4rem;touch-action:pan-y;perspective:1000px}
+.ox-preview{position:relative;aspect-ratio:16/9;background:#ebc3cd;border-radius:.85rem;overflow:hidden;display:grid;place-items:center}.ox-preview img{object-fit:contain}
+.ox-projects p{margin:.9rem 0;max-width:60ch}.ox-projects .ox-primary{background:#82452f;color:white}.ox-links{flex-wrap:wrap;gap:1rem}.ox-links a{text-decoration:underline;text-underline-offset:.2em}
+.ox-spread{display:grid;grid-template-columns:1fr 1fr;gap:4vw;border-top:1px solid #b9919a}.ox-spread h2{margin-bottom:1.25rem}.ox-spread p{margin:.5rem 0}.ox-line{padding:1rem 0;border-bottom:1px solid #c99da8}.ox-tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}.ox-tags li,.ox-index{background:#efc2cd;padding:.3rem .65rem;border-radius:.35rem;width:fit-content}
+.ox-site footer{background:var(--wine);color:var(--cream)}.ox-site footer .ox-links{margin-top:1rem}.ox-site :focus-visible{outline:3px solid #ad486b;outline-offset:3px}
+body[data-ui-experience="oxblood"] .target-nav,body[data-ui-experience="oxblood"] .target-mobile-menu{background:#480d22!important;color:#fff3dd!important}
+body[data-ui-experience="oxblood"] .target-nav :is(a,button,.target-brand){color:#fff3dd!important}body[data-ui-experience="oxblood"] .ui-experience-panel{background:#380d1e!important}
+@media(max-width:700px){.ox-hero{align-items:flex-start;min-height:39rem;padding:6rem 6vw 0}.ox-art{inset:42% -5% 0 0}.ox-art img{object-fit:cover;mask-image:linear-gradient(to bottom,transparent,#000 20%)}.ox-intro h1{font-size:4.25rem}.ox-intro p{margin:.65rem 0}.ox-guide{display:grid;grid-template-columns:1fr 1fr;font-size:.85rem}.ox-guide button{grid-column:1/-1;justify-content:center}.ox-spread,.ox-projects article{grid-template-columns:1fr}.ox-pager{gap:.25rem}.ox-projects article{padding-bottom:1rem}}
+
+@media(prefers-reduced-motion:no-preference){
+  .ox-art img,.ox-preview{transition:transform .18s ease-out}
+  .ox-grabbed .ox-art img,.ox-grabbed .ox-preview{transform:perspective(1000px) rotateY(var(--ox-drag,0deg)) scale(1.02)}
+  .ox-site .ox-primary:hover{transform:translateY(-2px)}
+}
