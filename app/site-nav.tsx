@@ -97,9 +97,11 @@ export default function SiteNav() {
     previouslyFocusedRef.current = null
   }, [open])
 
-  useEffect(() => {
+  const [menuPath, setMenuPath] = useState(pathname)
+  if (menuPath !== pathname) {
+    setMenuPath(pathname)
     setOpen(false)
-  }, [pathname])
+  }
 
   if (pathname.startsWith('/admin')) return null
 

@@ -24,9 +24,18 @@ body.ui-experience-transitioning[data-ui-experience="organic-intelligence"]::aft
 body.ui-experience-transitioning[data-ui-experience="neural-interface"]::after{background:#040a18!important}
 body.ui-experience-transitioning[data-ui-experience="obsidian-forge"]::after{background:#08090b!important}
 
-@media(min-width:901px){
- body[data-ui-experience="obsidian-forge"] .target-certificate-grid{grid-template-columns:repeat(3,minmax(0,320px))!important;justify-content:center!important;gap:12px!important}
- body[data-ui-experience="obsidian-forge"] .target-certificate-grid .target-certificate-card{width:320px!important;max-width:320px!important}
+body[data-ui-experience="obsidian-forge"] .target-certificate-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)) !important;
+  max-width: 64rem !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  margin-inline: auto;
+  gap: 1rem !important;
+}
+body[data-ui-experience="obsidian-forge"] .target-certificate-grid .target-certificate-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
 }
 @media(max-width:900px){
  .target-footer-links{justify-content:stretch!important;gap:8px!important;margin-left:0!important}
@@ -106,8 +115,6 @@ body.ui-experience-transitioning[data-ui-experience="obsidian-forge"]::after{bac
 }
 
 .target-site #resume .target-resume-card h3{
-  grid-area:content!important;
-  align-self:center!important;
   margin:0!important;
   padding-left:0!important;
   font-size:clamp(30px,3vw,46px)!important;
@@ -115,10 +122,8 @@ body.ui-experience-transitioning[data-ui-experience="obsidian-forge"]::after{bac
   letter-spacing:-.025em!important;
 }
 
-.target-site #resume .target-resume-card > p{
-  grid-area:content!important;
-  align-self:center!important;
-  margin:58px 0 0!important;
+.target-site #resume .resume-content > p{
+  margin:0!important;
   max-width:560px!important;
   font-size:16px!important;
   line-height:1.75!important;
@@ -126,12 +131,10 @@ body.ui-experience-transitioning[data-ui-experience="obsidian-forge"]::after{bac
 }
 
 .target-site #resume .target-resume-actions{
-  grid-area:content!important;
-  align-self:center!important;
   display:flex!important;
   flex-wrap:wrap!important;
   gap:12px!important;
-  margin:126px 0 0!important;
+  margin:0!important;
 }
 
 .target-site #resume .target-resume-actions a{
@@ -214,7 +217,7 @@ body.ui-experience-transitioning[data-ui-experience="obsidian-forge"]::after{bac
   }
   .target-site #resume .target-resume-preview{height:330px!important}
   .target-site #resume .target-resume-card h3{font-size:32px!important}
-  .target-site #resume .target-resume-card > p{margin-top:46px!important;font-size:14px!important}
+  .target-site #resume .resume-content > p{margin:0!important;font-size:14px!important}
   .target-site #resume .target-resume-actions{margin-top:108px!important}
   .target-site .target-footer{
     grid-template-columns:1fr auto!important;
@@ -242,13 +245,13 @@ body.ui-experience-transitioning[data-ui-experience="obsidian-forge"]::after{bac
     margin:0!important;
     font-size:30px!important;
   }
-  .target-site #resume .target-resume-card > p{
-    margin:10px 0 0!important;
+  .target-site #resume .resume-content > p{
+    margin:0!important;
     font-size:14px!important;
     line-height:1.65!important;
   }
   .target-site #resume .target-resume-actions{
-    margin:18px 0 0!important;
+    margin:0!important;
     gap:9px!important;
   }
   .target-site #resume .target-resume-actions a{
@@ -279,3 +282,121 @@ body.ui-experience-transitioning[data-ui-experience="obsidian-forge"]::after{bac
 .target-site .target-whatsapp-contact-copy p{max-width:480px!important;margin:14px 0 0!important;color:rgba(230,233,238,.64)!important;font:400 15px/1.7 Inter,system-ui,sans-serif!important}
 .target-site .target-whatsapp-contact-arrow{position:absolute!important;right:28px!important;top:28px!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;color:#dfe5ea!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:50%!important;background:rgba(255,255,255,.025)!important}
 @media(max-width:700px){.target-site .target-whatsapp-contact{min-height:300px!important;padding:28px!important;border-radius:20px!important}.target-site .target-whatsapp-contact-copy h3{font-size:30px!important}.target-site .target-whatsapp-contact-copy p{font-size:14px!important}}
+
+/* Shared reading surfaces keep the color and focus states of the selected experience. */
+body[data-ui-experience="digital-architecture"] {
+  --reading-surface: #f4f7fc; --reading-title: #182a41; --reading-copy: #364d66; --reading-accent: #075ba0;
+}
+body[data-ui-experience="organic-intelligence"] {
+  --reading-surface: #10281f; --reading-title: #eef8ee; --reading-copy: #bed8c6; --reading-accent: #83e7a6;
+}
+body[data-ui-experience="neural-interface"] {
+  --reading-surface: #101d32; --reading-title: #f0f6ff; --reading-copy: #c1d3ed; --reading-accent: #6ce6ff;
+}
+body[data-ui-experience="obsidian-forge"] {
+  --reading-surface: #211f1d; --reading-title: #f6eee1; --reading-copy: #d8ccbd; --reading-accent: #e7c593;
+}
+.target-site #resume .resume-content {
+  grid-area: content !important;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+body[data-ui-experience] .target-site :is(#resume .target-resume-card, .target-whatsapp-contact) {
+  background: var(--reading-surface) !important;
+  border-color: color-mix(in srgb, var(--reading-copy) 32%, transparent) !important;
+}
+body[data-ui-experience] .target-site :is(#resume .resume-content h3, .target-whatsapp-contact-copy h3, .target-footer > div:first-child) {
+  color: var(--reading-title) !important;
+}
+body[data-ui-experience] .target-site :is(#resume .resume-content p, .target-whatsapp-contact-copy p, .target-footer p, .target-footer small, .target-footer-links a) {
+  color: var(--reading-copy) !important;
+}
+body[data-ui-experience] .target-site :is(.target-whatsapp-contact-copy span, .target-whatsapp-contact-icon, .target-whatsapp-contact-arrow, .target-footer-links a:hover) {
+  color: var(--reading-accent) !important;
+}
+body[data-ui-experience] .target-site :is(a, button):focus-visible {
+  outline: 3px solid var(--reading-accent) !important;
+  outline-offset: 3px;
+}
+body[data-ui-experience] .target-site .target-certificate-grid .target-certificate-card .target-certificate-actions a {
+  font-size: .8125rem !important;
+  line-height: 1.4 !important;
+  min-height: 2.5rem !important;
+}
+.target-site .target-project-tags span, .target-site .target-tech-stack b {
+  font-size: .75rem !important;
+  overflow-wrap: anywhere;
+}
+.portfolio-data-notice {
+  margin: 5rem auto 1rem;
+  width: min(90%, 65rem);
+  padding: 1rem;
+  color: var(--reading-title);
+  background: var(--reading-surface);
+}
+@media (max-width: 40rem) {
+  .target-language-card > div { flex-direction: column; }
+  .target-site .target-footer > div:first-child { flex-wrap: wrap; }
+}
+
+/* Keep CMS content in normal flow regardless of the selected art direction. */
+.target-site .portfolio-project, .target-site .portfolio-education {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--reading-copy) 25%, transparent);
+  border-radius: 1.25rem;
+  background: var(--reading-surface);
+  color: var(--reading-title);
+}
+.target-site .portfolio-project { display: flex; flex-direction: column; overflow: hidden; }
+.portfolio-project-media {
+  position: relative; isolation: isolate; aspect-ratio: 16 / 9; flex: none;
+  display: grid; place-items: center; overflow: hidden;
+  color: var(--reading-accent);
+  background: color-mix(in srgb, var(--reading-accent) 10%, var(--reading-surface));
+}
+.portfolio-project-media img { object-fit: cover; }
+.target-site .portfolio-project-body {
+  display: flex; flex-direction: column; flex: 1; gap: .75rem;
+  min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); overflow-wrap: break-word;
+}
+.target-site .portfolio-project-body h3, .target-site .portfolio-education h3 {
+  margin: 0; font-size: 1.125rem; line-height: 1.35; color: var(--reading-title);
+}
+.target-site .portfolio-project-body p, .target-site .portfolio-education p {
+  margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--reading-copy);
+}
+.portfolio-project-body small, .education-period { color: var(--reading-copy); font-size: .8125rem; }
+.portfolio-project-body ul, .portfolio-project-actions, .education-period { display: flex; flex-wrap: wrap; gap: .5rem .75rem; }
+.portfolio-project-body ul { list-style: none; margin: 0; padding: 0; }
+.portfolio-project-body li { font-size: .8125rem; color: var(--reading-copy); }
+.portfolio-project-actions { margin-top: auto; padding-top: .5rem; }
+.target-site .portfolio-project-actions a {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem;
+  padding: .35rem .85rem; border: 1px solid currentColor; border-radius: 2rem;
+  font-size: .875rem; color: var(--reading-accent); text-decoration: none;
+}
+.target-site .portfolio-education { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; padding: 1.35rem; }
+.portfolio-education > svg { color: var(--reading-accent); }
+.target-site .portfolio-education .education-result { font-weight: 600; color: var(--reading-title); }
+body[data-ui-experience] .target-site #skills .target-skill > div:first-child span {
+  color: var(--reading-title) !important; opacity: 1 !important; font-size: .9375rem !important;
+}
+body[data-ui-experience] .target-site #languages .target-language-card > div {
+  justify-content: flex-start !important; gap: .5rem 1rem !important;
+}
+body[data-ui-experience] .target-site #languages .target-language-card > div :is(b, span) {
+  font-size: .9375rem !important; line-height: 1.5 !important; opacity: 1 !important;
+  color: var(--reading-title) !important;
+}
+body[data-ui-experience] .target-site #languages .target-language-card > div span {
+  color: var(--reading-copy) !important; margin: 0 !important;
+}
+.target-site .target-about-main > p { max-inline-size: 70ch !important; text-wrap: pretty; }
+.target-site .target-section { scroll-margin-top: 5.5rem; }
+
+.target-site .portfolio-education > :is(h3, p, .education-period) { width: 100%; min-width: 0; overflow-wrap: break-word; }

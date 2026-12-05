@@ -1,50 +1,34 @@
-/* Public content fixes: education, languages, resume and readable typography. */
-
-/* EDUCATION: keep institution, qualification, period and CGPA as separate visual fields. */
+/* Education metadata follows the same reading order at every width. */
 .target-education-card > div:last-child {
-  display:grid !important;
-  grid-template-columns:minmax(0,1fr) auto !important;
-  grid-template-areas:"institution period" "degree degree" "cgpa cgpa" !important;
-  align-items:start !important;
-  column-gap:24px !important;
-  row-gap:9px !important;
-  min-width:0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: none !important;
+  align-content: start;
+  gap: .5rem !important;
+  min-width: 0;
 }
-.target-education-card > div:last-child > strong { grid-area:institution !important; display:block !important; min-width:0 !important; font-size:14px !important; line-height:1.4 !important; overflow-wrap:anywhere !important; }
-.target-education-card > div:last-child > span { grid-area:degree !important; display:block !important; min-width:0 !important; margin:0 !important; font-size:13px !important; line-height:1.55 !important; overflow-wrap:anywhere !important; }
-.target-education-card > div:last-child > small { grid-area:period !important; display:block !important; margin:0 !important; padding:3px 0 !important; white-space:nowrap !important; font-size:11px !important; line-height:1.35 !important; text-align:right !important; }
-.target-education-card > div:last-child > b { grid-area:cgpa !important; display:inline-flex !important; align-items:center !important; width:max-content !important; margin:2px 0 0 !important; padding:6px 10px !important; border:1px solid rgba(17,223,255,.18) !important; border-radius:999px !important; font:700 11px/1 'JetBrains Mono',monospace !important; letter-spacing:.04em !important; }
-.target-education-card > div:last-child > b::before { content:"CGPA  " !important; opacity:.55 !important; font-weight:500 !important; }
-
-/* LANGUAGES: the actual card markup is <b>name</b><span>proficiency</span>.
-   Style the article itself so the two fields cannot collapse into one text run. */
+.target-education-card > div:last-child > * {
+  grid-area: auto !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+.target-education-meta { display: flex; flex-wrap: wrap; gap: .5rem; }
 .target-language-card {
-  display:grid !important;
-  grid-template-columns:minmax(0,1fr) auto !important;
-  align-items:center !important;
-  column-gap:18px !important;
-  min-width:0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: .75rem !important;
 }
-.target-language-card > b {
-  display:block !important;
-  min-width:0 !important;
-  margin:0 !important;
-  font-size:16px !important;
-  line-height:1.35 !important;
-  overflow-wrap:anywhere !important;
+.target-language-card > div {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .375rem 1rem;
 }
-.target-language-card > span {
-  display:block !important;
-  flex:none !important;
-  min-width:112px !important;
-  margin:0 !important;
-  padding:6px 0 6px 16px !important;
-  border-left:1px solid currentColor !important;
-  opacity:.88 !important;
-  white-space:nowrap !important;
-  text-align:left !important;
-  font-size:12px !important;
-  line-height:1.35 !important;
+.target-language-card > div > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal !important;
 }
 
 /* RESUME: present the document as an intentional preview instead of an empty loading box. */
@@ -81,10 +65,6 @@
 .target-site .target-traits span { font-size:10px !important; }
 
 @media (max-width:700px) {
-  .target-education-card > div:last-child { grid-template-columns:1fr !important; grid-template-areas:"institution" "degree" "period" "cgpa" !important; row-gap:8px !important; }
-  .target-education-card > div:last-child > small { text-align:left !important; }
-  .target-language-card { grid-template-columns:1fr !important; row-gap:9px !important; align-items:start !important; }
-  .target-language-card > span { min-width:0 !important; width:100% !important; margin:0 !important; padding:7px 0 0 !important; border-left:0 !important; border-top:1px solid currentColor !important; }
   .target-site .target-project-card > p { font-size:14px !important; }
   .target-site .target-about-main > p { font-size:14px !important; }
   .target-site .target-about-copy p { font-size:15px !important; }

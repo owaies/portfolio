@@ -13,10 +13,18 @@ const EXPERIENCE_ORDER: UIExperienceId[] = [
 ]
 const SCROLL_RESET_KEY = "portfolio-ui-experience-scroll-reset"
 
-function readCookie() {
-  if (typeof document === "undefined") return null
-  const match = document.cookie.match(new RegExp(`(?:^|; )${EXPERIENCE_COOKIE}=([^;]*)`))
-  return match?.[1] ?? null
+function applyPreference(experience: UIExperienceId) {
+  const secure = location.protocol === "https:" ? "; Secure" : ""
+  document.cookie = `${EXPERIENCE_COOKIE}=${experience}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`
+  document.body.setAttribute("data-ui-experience", experience)
+  document.body.classList.add("ui-experience-transitioning")
+  try {
+    localStorage.setItem(EXPERIENCE_COOKIE, experience)
+    sessionStorage.setItem(SCROLL_RESET_KEY, "1")
+  } catch {
+    // The server can still read the preference cookie when storage is unavailable.
+  }
+  history.scrollRestoration = "manual"
 }
 
 export default function UIExperienceSwitcher({ active }: { active: UIExperienceId }) {
@@ -24,9 +32,6 @@ export default function UIExperienceSwitcher({ active }: { active: UIExperienceI
   const [current, setCurrent] = useState<UIExperienceId>(active)
 
   useEffect(() => {
-    const stored = readCookie()
-    if (stored && EXPERIENCE_ORDER.includes(stored as UIExperienceId)) setCurrent(stored as UIExperienceId)
-
     try {
       if (window.sessionStorage.getItem(SCROLL_RESET_KEY) === "1") {
         window.sessionStorage.removeItem(SCROLL_RESET_KEY)
@@ -53,27 +58,13 @@ export default function UIExperienceSwitcher({ active }: { active: UIExperienceI
       return
     }
 
-    const secure = window.location.protocol === "https:" ? "; Secure" : ""
-    document.cookie = `${EXPERIENCE_COOKIE}=${experience}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`
-    window.localStorage.setItem(EXPERIENCE_COOKIE, experience)
-
-    // Cover the current document before navigation. Without this, the browser
-    // can paint the old DOM for a frame while the new document is loading,
-    // making two experience systems appear to blend together.
-    document.body.dataset.uiExperience = experience
-    document.body.classList.add("ui-experience-transitioning")
-
-    try {
-      window.sessionStorage.setItem(SCROLL_RESET_KEY, "1")
-    } catch {
-      // Fall back to the normal reload if session storage is unavailable.
-    }
-
-    window.history.scrollRestoration = "manual"
+    applyPreference(experience)
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior })
     setCurrent(experience)
     setOpen(false)
-    window.location.reload()
+    const url = new URL(window.location.href)
+    url.searchParams.delete("ui-preview")
+    window.location.replace(url.href)
   }
 
   const selected = UI_EXPERIENCES[current]

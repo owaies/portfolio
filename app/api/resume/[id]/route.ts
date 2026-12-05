@@ -12,7 +12,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     .eq('active', true)
     .maybeSingle()
 
-  if (error || !data?.resume_pdf) {
+  if (error) {
+    return NextResponse.json({ error: 'Unable to load the resume' }, { status: 503 })
+  }
+  if (!data?.resume_pdf) {
     return NextResponse.json({ error: 'Resume not found' }, { status: 404 })
   }
 
