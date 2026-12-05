@@ -10,6 +10,7 @@ const EXPERIENCE_ORDER: UIExperienceId[] = [
   "organic-intelligence",
   "neural-interface",
   "obsidian-forge",
+  "field-notes",
 ]
 const SCROLL_RESET_KEY = "portfolio-ui-experience-scroll-reset"
 
