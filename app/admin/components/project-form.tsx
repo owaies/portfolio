@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { X, Save, Upload, Image as ImageIcon } from 'lucide-react'
 import type { Project } from '@/types/portfolio'
 import { createClient } from '@/lib/supabase/client'
+import { getProjectImageError } from '@/lib/project-image-validation.mjs'
 
 type ProjectDraft = Partial<Project> & { id?: string }
 type ProjectField = 'description' | 'title' | 'tag' | 'deployment_type' | 'github_url' | 'live_demo_url' | 'icon' | 'display_order' | 'forge_color'
@@ -45,9 +46,11 @@ export default function ProjectForm({ editing, onClose, onSubmit, busy }: Props)
 
   const handleImageChange = (file: File | null) => {
     setUploadError('')
-    if (!file) { setObjectUrl(''); setSelectedImage(null); return }
-    if (!file.type.startsWith('image/')) return setUploadError('Please select an image file.')
-    if (file.size > 10 * 1024 * 1024) return setUploadError('Project images must be 10 MB or smaller.')
+    setObjectUrl('')
+    setSelectedImage(null)
+    if (!file) return
+    const validationError = getProjectImageError(file)
+    if (validationError) { setUploadError(validationError); return }
     setObjectUrl(URL.createObjectURL(file))
     setSelectedImage(file)
   }
