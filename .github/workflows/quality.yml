@@ -23,6 +23,8 @@ jobs:
         run: npm run test:pdf
       - name: Contact email validation tests
         run: npm run test:contact
+      - name: Project image validation tests
+        run: npm run test:project-image
       - name: Verify gesture navigation and pinned tracker assets
         run: |
           node --test tests/oxblood-gestures.test.mjs
